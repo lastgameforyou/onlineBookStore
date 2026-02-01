@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake Online Bookstore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="searchBooks()">
+  <h1>
+    Fake Online Bookstore
+  </h1>
+  <div>
+    <input type="text" id="search" placeholder="Search by title, author, or provider">
+    <button onclick="searchBooks()">Search</button>
+    <button onclick="toggleModal('add-book-modal')">Add Book</button>
+  </div>
+  <div id="add-book-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close" onclick="toggleModal('add-book-modal')">&times;</span>
+      <h2>Add New Book</h2>
+      <input type="text" id="title" placeholder="Title">
+      <input type="text" id="img" placeholder="Image URL">
+      <input type="text" id="author" placeholder="Author">
+      <input type="text" id="provider" placeholder="Provider">
+      <input type="number" id="price" placeholder="Price">
+      <button onclick="addBook()">Submit</button>
+    </div>
+  </div>
+  <div id="book-list"></div>
+  <div id="update-properties-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close" onclick="toggleModal('update-properties-modal')">&times;</span>
+      <h2>Update Book Properties</h2>
+      <input type="text" id="update-title" placeholder="Title">
+      <input type="text" id="update-img" placeholder="Image URL">
+      <input type="text" id="update-author" placeholder="Author">
+      <input type="text" id="update-provider" placeholder="Provider">
+      <input type="number" id="update-price" placeholder="Price">
+      <button onclick="submitUpdates()">Update</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
